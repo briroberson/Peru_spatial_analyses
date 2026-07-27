@@ -703,8 +703,7 @@ manu_plot_combo <- ggdraw() +
     y = 0.95,
     hjust = 0,
     vjust = 1,
-    size = 14,
-    fontface = "bold" ) + 
+    size = 14) + 
  theme(plot.margin = margin(0, 0, 0, 0))
 
 manu_plot_combo
@@ -721,8 +720,7 @@ vic1_gg <- ggdraw() +
     "c)",
     x = 0.05, y = 0.98,
     hjust = 0.5, vjust = 1,
-    size = 14,
-    fontface = "bold"
+    size = 14
   ) +
   theme(plot.margin = margin(0, 0, 0, 0))
 
@@ -732,8 +730,7 @@ vic2_gg <- ggdraw() +
     "d)",
     x = 0.05, y = 0.98,
     hjust = 0.5, vjust = 1,
-    size = 14,
-    fontface = "bold"
+    size = 14
   ) +
   theme(plot.margin = margin(0, 0, 0, 0))
 
@@ -743,8 +740,7 @@ vic3_gg <- ggdraw() +
     "e)",
     x = 0.05, y = 0.98,
     hjust = 0.5, vjust = 1,
-    size = 14,
-    fontface = "bold"
+    size = 14
   ) +
   theme(plot.margin = margin(0, 0, 0, 0))
 
@@ -754,8 +750,7 @@ lat_gg <- ggdraw() +
     "b)",
     x = 0.05, y = 0.98,
     hjust = 0.5, vjust = 1,
-    size = 14,
-    fontface = "bold"
+    size = 14
   ) +
   theme(plot.margin = margin(0.5, 0, 0, 0))
 
