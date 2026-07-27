@@ -684,8 +684,8 @@ manu_plot <- ggplot() +
   theme(legend.position = "none", 
         axis.title.y = element_text(face="bold", size = 14,  margin = margin(r = 15)), 
         axis.title.x = element_text(face="bold", size = 14,  margin = margin(r = 15)),
-        axis.text.x = element_text(size = 10),
-        axis.text.y = element_text(size = 10),
+        axis.text.x = element_text(size = 8),
+        axis.text.y = element_text(size = 8),
         plot.margin = margin(0, 0, 0, 0))
 
 
