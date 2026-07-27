@@ -20,6 +20,10 @@ library(ggspatial)
 library(geodata)
 library(terra)
 library(prettymapr)
+library(maptiles)
+library(jpeg)
+library(rvg)
+library(officer)
 
 
 #load in points
@@ -591,7 +595,7 @@ all_points_old <- all_points %>%
 all_points_in <- all_points[all_points$year != 0, ]
 
 
-##SOIL MANUSCRIPT PLOT
+##SOIL MANUSCRIPT PLOT ########################################################
 
 #make the inset 
 south_america <- ne_countries(
@@ -606,8 +610,7 @@ basemap2 <- get_tiles(
   provider = "Esri.OceanBasemap",
   zoom = 4)
 
-basemap_masked <- mask(basemap, peru_v)
-bm <- as.data.frame(basemap_masked, xy = TRUE, na.rm = TRUE)
+
 bm <- as.data.frame(basemap2, xy = TRUE, na.rm = TRUE)
 bm$col <- rgb(bm[[3]], bm[[4]], bm[[5]], maxColorValue = 255)
 peru_label <- st_point_on_surface(peru)
@@ -648,6 +651,7 @@ peru_inset <- ggplot() +
 #add points with cameras for color scheme
 cameras <- c("L23 56","L23 57B","L23 58","L23 75","L23 77","L23 78","L23 79","L23 80","L23 81","L23 81","L23 83","L23 83","L23 84","L23 84","L23 85","L23 86","L23 87","L23 91","L23 93","L23 94")
 
+
 soil_points$cameras <- ifelse(soil_points$Name %in% cameras, "yes", "no")
 
 
@@ -678,10 +682,12 @@ manu_plot <- ggplot() +
   labs(x = "Longitude", y = "Latitude")+ 
   theme_bw() +
   theme(legend.position = "none", 
-        axis.title.y = element_text(face="bold", size = 18,  margin = margin(r = 15)), 
+        axis.title.y = element_text(face="bold", size = 14,  margin = margin(r = 15)), 
+        axis.title.x = element_text(face="bold", size = 14,  margin = margin(r = 15)),
         axis.text.x = element_text(size = 10),
         axis.text.y = element_text(size = 10),
-        axis.title.x = element_text(size = 18, face = "bold", color = "black", margin = margin(t = 15)))
+        plot.margin = margin(0, 0, 0, 0))
+
 
 manu_plot
 
@@ -689,8 +695,82 @@ manu_plot_combo <- ggdraw() +
   draw_plot(manu_plot) +
   draw_plot(
     peru_inset,
-    x = 0.53, y = 0.73,  
+    x = 0.64, y = 0.74,  
     width = 0.25,
-    height = 0.25)
+    height = 0.25)  +
+  draw_label("a)",
+    x = 0.08,
+    y = 0.95,
+    hjust = 0,
+    vjust = 1,
+    size = 14,
+    fontface = "bold" ) + 
+ theme(plot.margin = margin(0, 0, 0, 0))
+
 manu_plot_combo
+
+#Add latrine and vicuna photos for full figure
+vic1 <- jpeg::readJPEG("vicunaveg_crop.jpg")
+vic2 <- jpeg::readJPEG("manyvicuna_crop.jpg")
+vic3 <- jpeg::readJPEG("vicuna_poop_crop.jpg")
+lat <- jpeg::readJPEG("latrine_pic.jpg")
+
+vic1_gg <- ggdraw() +
+  draw_image(vic1) +
+  draw_label(
+    "c)",
+    x = 0.05, y = 0.98,
+    hjust = 0.5, vjust = 1,
+    size = 14,
+    fontface = "bold"
+  ) +
+  theme(plot.margin = margin(0, 0, 0, 0))
+
+vic2_gg <- ggdraw() +
+  draw_image(vic2) +
+  draw_label(
+    "d)",
+    x = 0.05, y = 0.98,
+    hjust = 0.5, vjust = 1,
+    size = 14,
+    fontface = "bold"
+  ) +
+  theme(plot.margin = margin(0, 0, 0, 0))
+
+vic3_gg <- ggdraw() +
+  draw_image(vic3) +
+  draw_label(
+    "e)",
+    x = 0.05, y = 0.98,
+    hjust = 0.5, vjust = 1,
+    size = 14,
+    fontface = "bold"
+  ) +
+  theme(plot.margin = margin(0, 0, 0, 0))
+
+lat_gg <- ggdraw() +
+  draw_image(lat) +
+  draw_label(
+    "b)",
+    x = 0.05, y = 0.98,
+    hjust = 0.5, vjust = 1,
+    size = 14,
+    fontface = "bold"
+  ) +
+  theme(plot.margin = margin(0.5, 0, 0, 0))
+
+
+left <- manu_plot_combo / lat_gg +
+  plot_layout(heights = c(1.8, 1))
+left
+
+right <- vic1_gg / vic2_gg / vic3_gg
+
+final <- left | right +
+  plot_layout(widths = c(3.2, 1), guides = "collect") +
+  theme(plot.margin = margin(0, 0, 0, 0))
+final
+#export 1250 x 1000
+
+
 
