@@ -679,14 +679,17 @@ manu_plot <- ggplot() +
     location = "br",      # top right
     which_north = "true",
     style = north_arrow_orienteering(text_col = "white", line_col = "black", text_face = "bold")) +
-  labs(x = "Longitude", y = "Latitude")+ 
+  labs(x = "Longitude", y = "Latitude", tag = "(a)")+ 
   theme_bw() +
   theme(legend.position = "none", 
         axis.title.y = element_text(face="bold", size = 14,  margin = margin(r = 15)), 
         axis.title.x = element_text(face="bold", size = 14,  margin = margin(r = 15)),
         axis.text.x = element_text(size = 8),
         axis.text.y = element_text(size = 8),
-        plot.margin = margin(0, 0, 0, 0))
+        plot.margin = unit(c(0.1,0.1,0,0.1),"cm")) +
+  theme(plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.02, 0.98),
+    legend.position = "none")
 
 
 manu_plot
@@ -697,15 +700,7 @@ manu_plot_combo <- ggdraw() +
     peru_inset,
     x = 0.64, y = 0.74,  
     width = 0.25,
-    height = 0.25)  +
-  draw_label("a)",
-    x = 0.08,
-    y = 0.95,
-    hjust = 0,
-    vjust = 1,
-    size = 14) + 
- theme(plot.margin = margin(0, 0, 0, 0))
-
+    height = 0.25) 
 manu_plot_combo
 
 #Add latrine and vicuna photos for full figure
@@ -717,42 +712,24 @@ lat <- jpeg::readJPEG("latrine_pic.jpg")
 vic1_gg <- ggdraw() +
   draw_image(vic1) +
   draw_label(
-    "c)",
-    x = 0.05, y = 0.98,
-    hjust = 0.5, vjust = 1,
-    size = 14
-  ) +
+    "(c)", x = 0.02, y = 0.98, hjust = 0, vjust = 1, size = 18, fontface = "bold") +
   theme(plot.margin = margin(0, 0, 0, 0))
-
 vic2_gg <- ggdraw() +
   draw_image(vic2) +
   draw_label(
-    "d)",
-    x = 0.05, y = 0.98,
-    hjust = 0.5, vjust = 1,
-    size = 14
-  ) +
+    "(d)", x = 0.02, y = 0.98, hjust = 0, vjust = 1, size = 18, fontface = "bold") +
   theme(plot.margin = margin(0, 0, 0, 0))
-
 vic3_gg <- ggdraw() +
   draw_image(vic3) +
   draw_label(
-    "e)",
-    x = 0.05, y = 0.98,
-    hjust = 0.5, vjust = 1,
-    size = 14
-  ) +
+    "(e)", x = 0.02, y = 0.98, hjust = 0, vjust = 1, size = 18, fontface = "bold") +
   theme(plot.margin = margin(0, 0, 0, 0))
-
 lat_gg <- ggdraw() +
   draw_image(lat) +
   draw_label(
-    "b)",
-    x = 0.05, y = 0.98,
-    hjust = 0.5, vjust = 1,
-    size = 14
-  ) +
-  theme(plot.margin = margin(0.5, 0, 0, 0))
+    "(b)", x = 0.02, y = 0.98, hjust = 0, vjust = 1, size = 18, fontface = "bold") +
+  theme(plot.margin = margin(5, 0, 0, 0))
+
 
 
 left <- manu_plot_combo / lat_gg +
@@ -762,8 +739,7 @@ left
 right <- vic1_gg / vic2_gg / vic3_gg
 
 final <- left | right +
-  plot_layout(widths = c(3.2, 1), guides = "collect") +
-  theme(plot.margin = margin(0, 0, 0, 0))
+  plot_layout(widths = c(3.2, 1), guides = "collect") 
 final
 #export 1250 x 1000
 
