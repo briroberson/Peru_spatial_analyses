@@ -743,5 +743,5 @@ final <- left | right +
 final
 #export 1250 x 1000
 
-
+saveRDS(soil_points, "soil_points.rds")
 
