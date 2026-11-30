@@ -629,7 +629,7 @@ peru_inset <- ggplot() +
   ) +
   geom_sf(
     data = study_site,
-    color = "#5D978E",
+    color = "darkorange",
     size = 2.25
   ) + 
   coord_sf(
@@ -664,9 +664,9 @@ manu_plot <- ggplot() +
     ymin = bbox["ymin"],
     ymax = bbox["ymax"]
   ) +
-  geom_sf(data = latrine_pts_sf, color = "white", size = 1.5) +
-  geom_sf(data = soil_points, aes(fill = cameras), shape = 21, color = "white", size = 2, stroke = 0.8) +
-  scale_fill_manual(values = c("no" = "#5D978E", "yes" = "#F7A7A0")) + 
+  geom_sf(data = latrine_pts_sf, color = "white", size = 3) +
+  geom_sf(data = soil_points, aes(fill = cameras), shape = 21, color = "white", size = 3.5, stroke = 0.8) +
+  scale_fill_manual(values = c("no" = "#40E0D0FF", "yes" = "darkorange")) + 
   coord_sf(
     xlim = c(bbox["xmin"], bbox["xmax"]),
     ylim = c(bbox["ymin"], bbox["ymax"]),
@@ -679,7 +679,7 @@ manu_plot <- ggplot() +
     location = "br",      # top right
     which_north = "true",
     style = north_arrow_orienteering(text_col = "white", line_col = "black", text_face = "bold")) +
-  labs(x = "Longitude", y = "Latitude", tag = "(a)")+ 
+  labs(x = "Longitude", y = "Latitude", tag = "")+ 
   theme_bw() +
   theme(legend.position = "none", 
         axis.title.y = element_text(face="bold", size = 14,  margin = margin(r = 15)), 
@@ -744,4 +744,5 @@ final
 #export 1250 x 1000
 
 saveRDS(soil_points, "soil_points.rds")
+soil_points <- readRDS("soil_points.rds")
 
