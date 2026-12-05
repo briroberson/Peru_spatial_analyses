@@ -629,7 +629,7 @@ peru_inset <- ggplot() +
   ) +
   geom_sf(
     data = study_site,
-    color = "deeppink3",
+    color = "#BBA0FC",
     size = 2.25
   ) + 
   coord_sf(
@@ -688,7 +688,7 @@ manu_plot <- ggplot() +
         axis.text.y = element_text(face = "bold", size = 10),
         plot.margin = unit(c(0.1,0.1,0,0.1),"cm")) +
   theme(plot.tag = element_text(face = "bold", size = 18),
-    plot.tag.position = c(0.02, 0.98),
+    plot.tag.position = c(0.0001, 0.98),
     legend.position = "none")
 
 
@@ -733,7 +733,7 @@ lat_gg <- ggdraw() +
 
 
 left <- manu_plot_combo / lat_gg +
-  plot_layout(heights = c(1.8, 1))
+  plot_layout(heights = c(2, 1))
 left
 
 right <- vic1_gg / vic2_gg / vic3_gg
@@ -741,7 +741,7 @@ right <- vic1_gg / vic2_gg / vic3_gg
 final <- left | right +
   plot_layout(widths = c(3.2, 1), guides = "collect") 
 final
-#export 1250 x 1000
+#export 1200 x 1000
 
 saveRDS(soil_points, "soil_points.rds")
 soil_points <- readRDS("soil_points.rds")
