@@ -621,15 +621,15 @@ peru_inset <- ggplot() +
     aes(x = x, y = y, fill = col)
   ) +
   scale_fill_identity() +
-  geom_sf(data = peru, fill = NA, color = "black", linewidth = 0.65) +
+  geom_sf(data = peru, fill = NA, color = "black", linewidth = 0.7) +
   geom_sf(
     data = study_site,
-    color = "white",
+    color = "black",
     size = 3.25
   ) +
   geom_sf(
     data = study_site,
-    color = "darkorange",
+    color = "deeppink3",
     size = 2.25
   ) + 
   coord_sf(
@@ -664,9 +664,9 @@ manu_plot <- ggplot() +
     ymin = bbox["ymin"],
     ymax = bbox["ymax"]
   ) +
-  geom_sf(data = latrine_pts_sf, color = "white", size = 3) +
-  geom_sf(data = soil_points, aes(fill = cameras), shape = 21, color = "white", size = 3.5, stroke = 0.8) +
-  scale_fill_manual(values = c("no" = "#40E0D0FF", "yes" = "darkorange")) + 
+  geom_sf(data = latrine_pts_sf, color = "white", size = 2) +
+  geom_sf(data = soil_points, aes(fill = cameras), shape = 21, color = "white", size = 2.5, stroke = 0.8) +
+  scale_fill_manual(values = c("no" = "dodgerblue", "yes" = "springgreen2")) + 
   coord_sf(
     xlim = c(bbox["xmin"], bbox["xmax"]),
     ylim = c(bbox["ymin"], bbox["ymax"]),
@@ -679,13 +679,13 @@ manu_plot <- ggplot() +
     location = "br",      # top right
     which_north = "true",
     style = north_arrow_orienteering(text_col = "white", line_col = "black", text_face = "bold")) +
-  labs(x = "Longitude", y = "Latitude", tag = "")+ 
+  labs(x = "Longitude", y = "Latitude", tag = "(a)")+ 
   theme_bw() +
   theme(legend.position = "none", 
         axis.title.y = element_text(face="bold", size = 14,  margin = margin(r = 15)), 
         axis.title.x = element_text(face="bold", size = 14,  margin = margin(r = 15)),
-        axis.text.x = element_text(size = 8),
-        axis.text.y = element_text(size = 8),
+        axis.text.x = element_text(face = "bold", size = 10),
+        axis.text.y = element_text(face = "bold", size = 10),
         plot.margin = unit(c(0.1,0.1,0,0.1),"cm")) +
   theme(plot.tag = element_text(face = "bold", size = 18),
     plot.tag.position = c(0.02, 0.98),
